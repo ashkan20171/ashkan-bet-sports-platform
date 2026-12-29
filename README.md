@@ -1,120 +1,176 @@
-# ASHKAN BET — Sports Information Hub
+# ASHKAN BET — Sports Information & Analytics Platform
 
-Bilingual Persian/English sports information website using HTML5, CSS3 and vanilla JavaScript, with a small dependency-free Node.js proxy.
+<p align="center">
+  <strong>A modern, bilingual platform for discovering sports, exploring statistics, and following competitions.</strong>
+</p>
 
-## Stage 4 — TheSportsDB integration
-- Server-side proxy for TheSportsDB V1
-- Today's football fixtures and event details
-- League and team lookup endpoints
-- Provider response normalization
-- Server cache and upstream timeout
-- Provider key stored server-side in `.env`
-- Frontend remains usable with labelled sample data if the provider is unavailable
+<p align="center">
+  <img src="https://img.shields.io/badge/Status-In%20Development-10b981" alt="Project Status" />
+  <img src="https://img.shields.io/badge/Frontend-Vanilla%20JavaScript-f7df1e" alt="Frontend" />
+  <img src="https://img.shields.io/badge/Backend-Node.js-339933" alt="Backend" />
+  <img src="https://img.shields.io/badge/Runtime-Node.js%2020%2B-339933" alt="Runtime" />
+  <img src="https://img.shields.io/badge/License-MIT-blue" alt="License" />
+</p>
 
-## Run
-Requirements: Node.js 20+.
+## Overview
 
-```bash
-# Copy .env.example to .env, then:
-npm run dev
+**ASHKAN BET** is a sports information and analytics platform designed to bring match information, competition data, team profiles, player information, and statistical insights together in one responsive interface.
+
+The application focuses on sports discovery and data presentation. It is an informational platform — it does not provide betting, gambling, odds, wallets, deposits, or financial transactions.
+
+## Key Features
+
+- **Bilingual experience:** Persian and English interfaces with RTL/LTR layout support.
+- **Sports discovery:** Explore football, basketball, tennis, volleyball, and other supported sports.
+- **Match centre:** Browse match schedules, results, and available match information.
+- **Team profiles:** Discover teams and explore their available information.
+- **Player profiles:** Search for players and view profile information.
+- **League analytics:** Explore league standings, team performance, and available statistics.
+- **Team comparison:** Compare recent performance and available head-to-head information.
+- **Unified search:** Discover teams and players through a central search experience.
+- **Responsive UI:** Designed for desktop, tablet, and mobile screens.
+- **Provider abstraction:** A dedicated service layer separates application logic from the sports data provider.
+- **Backend proxy:** Node.js server routes requests and handles caching and provider communication.
+
+## Technology Stack
+
+| Area | Technology |
+|---|---|
+| Frontend | HTML5, CSS3, Vanilla JavaScript |
+| Backend | Node.js built-in HTTP server |
+| Data provider | TheSportsDB |
+| API communication | Fetch API / REST |
+| Runtime | Node.js 20+ |
+| Architecture | Lightweight client-server architecture |
+
+## Architecture
+
+```text
+ASHKAN BET
+│
+├── Frontend
+│   ├── HTML pages and application structure
+│   ├── Responsive CSS
+│   ├── UI and interaction logic
+│   └── Sports service layer
+│
+├── Backend
+│   ├── HTTP server
+│   ├── Sports API routes
+│   ├── Provider integration
+│   ├── Response normalization
+│   └── Caching and request handling
+│
+└── External Data
+    └── TheSportsDB
 ```
 
-Open `http://localhost:3000`.
+## Getting Started
 
-## API endpoints
-See `api-contract/provider-proxy.md`.
-- `/api/health`
-- `/api/sports/matches?date=today&sport=Soccer`
-- `/api/sports/matches/{eventId}`
-- `/api/sports/leagues?sport=Soccer&country=England`
-- `/api/sports/teams?leagueId={leagueId}`
+### Prerequisites
 
-## Important live-data limitation
-TheSportsDB free access provides fixture and event data with restricted endpoint limits. The provider documents its short-interval live-score feed as a premium feature. Therefore this stage connects the fixture schedule and event metadata; it does not claim that free-tier data is a true real-time score feed. Upgrade the provider plan if live score updates are required.
+- Node.js 20 or later
+- npm (included with Node.js)
 
-## Scope
-Information-only. No betting, odds, wallet, deposits, withdrawals, payouts or payment processing.
+### Installation
 
+```bash
+git clone https://github.com/YOUR_USERNAME/ashkan-bet-sports-platform.git
+cd ashkan-bet-sports-platform
+npm install
+```
 
-## Stage 5 — Match discovery and details
+### Environment Configuration
 
-- Search today's events by home team, away team, competition, or sport.
-- Filter by event status and optionally show favorites.
-- Open an accessible match-details dialog with score, competition, date, status, and venue.
-- Toggle favorite state for the current browser session (not persisted across reloads).
-- Added `GET /api/sports/teams/{teamId}` using TheSportsDB `lookupteam.php` for team profile data.
-- Existing league-team endpoint remains `GET /api/sports/teams?leagueId={leagueId}`.
+Copy the example environment file:
 
-The provider connection indicator means that data was successfully received; it does not mean every event is live. Actual live-score coverage depends on the TheSportsDB subscription and endpoint access. The current UI does not provide betting, odds, wallet, or payment functionality.
+```bash
+cp .env.example .env
+```
 
+Review the configuration and set the appropriate provider options if required.
 
-## Stage 6 — Match calendar and league standings
+### Run the Application
 
-- Select a match date using the date picker; the server validates the `YYYY-MM-DD` date before requesting fixtures.
-- Favorites are persisted in browser `localStorage` and remain available after reload on the same browser.
-- League selector loads available leagues through the same-origin proxy.
-- League standings are requested through `GET /api/sports/standings?leagueId={id}&season={season}` and normalized into rank, team, played, wins, draws, losses, goal difference and points.
-- The standings endpoint validates league IDs and season values and uses the existing server-side cache.
+```bash
+npm start
+```
 
-### Standings availability
+Open the local address printed by the server in your browser.
 
-Standings depend on the provider having a table for the selected league and season. An empty response is displayed as unavailable; no synthetic rankings are generated. The default league discovery currently uses Soccer / England and can be changed in `js/app.js` when adding a country selector.
+> If the project scripts or environment configuration change in later releases, follow the current instructions in `package.json` and `.env.example`.
 
+## API Overview
 
-## Stage 7 — Team & League Directory
+The backend exposes application endpoints for sports data, including:
 
-- Team directory populated by selected league through TheSportsDB.
-- Search/filter teams by name and country.
-- Team profile dialog with badge, country, league, stadium, formation year, description and official website when supplied.
-- League profile proxy endpoint: `GET /api/sports/leagues/{leagueId}`.
-- Team profile endpoint: `GET /api/sports/teams/{teamId}`.
-- All provider requests remain server-side and are cached. Missing provider fields are displayed as unavailable rather than fabricated.
+| Endpoint | Description |
+|---|---|
+| `GET /api/health` | API health check |
+| `GET /api/sports/matches` | Match information |
+| `GET /api/sports/leagues` | League discovery |
+| `GET /api/sports/teams` | Team discovery |
+| `GET /api/sports/players/search` | Player search |
+| `GET /api/sports/search` | Unified team and player search |
+| `GET /api/sports/teams/:teamId/recent` | Recent team performance |
 
-This remains an informational sports platform. It does not provide betting, odds, deposits, wallets or payment transactions.
+The exact query parameters and response formats are documented in the project source and API contract examples.
 
+## Design Principles
 
-## Stage 8 — Player Discovery
+- Clean and maintainable code
+- Separation of concerns
+- Responsive and accessible user interfaces
+- Safe rendering of external data
+- Graceful handling of unavailable provider data
+- Clear API boundaries
+- Consistent bilingual user experience
 
-- Search player records through TheSportsDB (`GET /api/sports/players/search?q=...`).
-- Player profile details through `GET /api/sports/players/{playerId}`.
-- Responsive player cards and profile dialog.
-- Search input validation, bounded result count, server-side cache and provider-key isolation.
-- Missing provider attributes are omitted; no player statistics are invented.
+## Data Provider
 
-The platform remains informational only and contains no betting, odds, wallet or payment features.
+Sports information is retrieved through **TheSportsDB**.
 
+Provider availability, endpoint coverage, and rate limits may vary by subscription level. Features such as premium live-score feeds are not assumed to be available in the free tier.
 
-## Stage 9 — Team Comparison & Head-to-Head
+## Project Scope
 
-- Compare two teams using their latest provider-listed finished matches.
-- Summarize wins, draws, losses, goals for and goals against from available results.
-- Display recent form sequence and head-to-head meetings found in the two recent-results feeds.
-- New proxy endpoint: `GET /api/sports/teams/{teamId}/recent` (TheSportsDB `eventslast.php`).
-- Results are limited to data returned by the provider; the interface does not claim complete historical coverage. Missing data is shown as unavailable, never estimated.
+ASHKAN BET is strictly an informational sports platform.
 
-This remains an informational sports platform. No betting, odds, wallets, deposits or payment transactions are included.
+It does not include:
+- Betting or gambling functionality
+- Betting odds or wagering recommendations
+- Wallets or payment processing
+- Deposits, withdrawals, or financial transactions
 
+## Roadmap
 
-## Stage 10 — League Analytics Dashboard
+- [x] Responsive bilingual foundation
+- [x] Sports API integration
+- [x] Backend proxy and caching
+- [x] Team and league profiles
+- [x] Player discovery and profiles
+- [x] Team comparison and recent form
+- [x] League analytics dashboard
+- [x] Unified sports discovery
+- [ ] Sports news and editorial content centre
+- [ ] Further improvements to testing, accessibility, and performance
 
-- Interactive league analytics dashboard based on provider standings.
-- KPI summaries: teams, estimated total matches, goals scored, and average points.
-- Top-five team views by points and goal difference.
-- Full league overview table.
-- Responsive layout and safe empty/error states.
-- Player goalscorer and assist rankings are not fabricated; they require a separate reliable provider dataset.
+## Contributing
 
-The application remains a non-transactional sports information platform. No betting, odds, wallet, deposits, or payment features are included.
+Contributions, suggestions, and improvements are welcome.
 
+1. Fork the repository.
+2. Create a feature branch.
+3. Commit your changes.
+4. Open a pull request with a clear description.
 
-## Stage 11 — Unified Sports Discovery
+## License
 
-- Unified search for teams and players by query and selected sport.
-- League discovery by sport and country using TheSportsDB league directory.
-- Result tabs for teams, players and leagues.
-- Sport tiles now request the selected sport's fixtures instead of all linking to the same static view.
-- Server-side proxy and cache; provider credentials remain outside the browser.
-- Search validates query length and filters results by the requested sport.
+This project is intended to be released under the MIT License. Add a `LICENSE` file before describing the repository as officially MIT-licensed.
 
-Provider coverage varies by sport, country, competition and subscription tier. Empty results are shown as unavailable rather than replaced with invented data.
-"# ashkan-bet-sports-platform" 
+---
+
+<p align="center">
+  <strong>ASHKAN BET</strong><br/>
+  Sports Data. Insights. Discovery.
+</p>
