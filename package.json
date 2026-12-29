@@ -1,0 +1,13 @@
+{
+  "name": "ashkan-bet-sports-hub",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Bilingual sports information platform with unified team, player and league discovery",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node --watch server/server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
